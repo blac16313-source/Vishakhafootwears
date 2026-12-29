@@ -7,7 +7,7 @@ const nav=document.getElementById('menuBtn');if(nav)nav.addEventListener('click'
   welcome.className='indian-welcome';
   welcome.setAttribute('role','dialog');
   welcome.setAttribute('aria-label','Vishakha Footwear welcome');
-  welcome.innerHTML='<div class="welcome-frame"><div class="welcome-mandala" aria-hidden="true">❋</div><div class="welcome-namaste">नमस्ते</div><div class="welcome-sub">आपका हार्दिक स्वागत है</div><div class="welcome-shop">विषाखा फुटवियर में आपका स्वागत है</div><div class="welcome-rule"></div></div>';
+  welcome.innerHTML='<div class="welcome-frame"><div class="welcome-mandala" aria-hidden="true">❋</div><div class="welcome-namaste">नमस्ते</div><div class="welcome-sub">आपका हार्दिक स्वागत है</div><div class="welcome-shop">विशाखा फुटवियर में आपका स्वागत है</div><div class="welcome-rule"></div></div>';
   document.body.prepend(welcome);
   const seen=sessionStorage.getItem('vishakhaWelcomeSeen');
   if(seen){welcome.classList.add('is-gone');}
