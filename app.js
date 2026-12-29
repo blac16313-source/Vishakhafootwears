@@ -26,3 +26,22 @@ const nav=document.getElementById('menuBtn');if(nav)nav.addEventListener('click'
     targets.forEach(el=>io.observe(el));
   }else targets.forEach(el=>el.classList.add('is-visible'));
 })();
+
+
+/* Heritage page-to-page transition */
+(()=>{
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ document.querySelectorAll('a[href]').forEach(link=>{
+  const href=link.getAttribute('href');
+  if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||link.target==='_blank')return;
+  let url;try{url=new URL(href,location.href)}catch{return}
+  if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
+  link.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   document.body.classList.add('page-leaving');
+   window.setTimeout(()=>location.href=url.href,260);
+  });
+ });
+})();
