@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Women",
+    "slug": "women",
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "name": "Men",
+    "slug": "men",
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "name": "Kids",
+    "slug": "kids",
+    "sortOrder": 3,
+    "active": true
+  },
+  {
+    "name": "Sports & Casual",
+    "slug": "sports-casual",
+    "sortOrder": 4,
+    "active": true
+  }
+]
