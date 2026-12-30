@@ -9,7 +9,7 @@ This is a static website. It does **not** use Supabase, Firebase, or any other d
 - `app.js`: browser-side behaviour and JSON data loader.
 - `data/products.json`: product names, categories, photos, descriptions, prices, visibility and display order.
 - `data/categories.json`: category names, slugs, visibility and display order.
-- `data/site.json`: shop name, tagline, announcement, contact details and homepage settings.
+- `data/site.json`: shop name, tagline, announcement and contact details.
 
 ## Adding real products
 
