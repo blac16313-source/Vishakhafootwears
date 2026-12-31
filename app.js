@@ -179,3 +179,30 @@ async function initVishakha() {
   setupPageTransitions();
 }
 initVishakha();
+
+
+/* Scroll-camera movement and interactive footwear construction */
+function setupCinematicCamera() {
+  const hero = document.querySelector('[data-scroll-camera]');
+  const image = document.querySelector('[data-camera-image]');
+  if (hero && image && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+      image.style.transform = 'scale(' + (1.06 + progress * .13) + ') translate3d(0,' + (progress * 7) + '%,0)';
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, {passive:true});
+    update();
+  }
+  const stage = document.getElementById('explodedStage');
+  const toggle = document.getElementById('assemblyToggle');
+  if (stage && toggle) toggle.addEventListener('click', () => {
+    const assembled = stage.classList.toggle('is-assembled');
+    toggle.innerHTML = assembled ? 'Separate the layers <span>↗</span>' : 'View construction <span>↗</span>';
+  });
+}
+document.addEventListener('DOMContentLoaded', setupCinematicCamera);
